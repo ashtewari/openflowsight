@@ -1,0 +1,14 @@
+# Core Streamlit Dependencies
+streamlit>=1.28.0
+snowflake-snowpark-python>=1.9.0
+pandas>=2.0.0
+altair>=5.0.0
+
+# Enhanced Components for Advanced Log Analysis
+streamlit-aggrid==0.3.4      # Advanced data table with filtering, sorting, export
+plotly==5.18.0                # Interactive charts with drill-down capabilities
+rapidfuzz==3.5.2              # Fast fuzzy string matching for error grouping
+scikit-learn>=1.3.0           # Machine learning for pattern clustering (optional)
+
+# Additional UI Components
+streamlit-extras==0.3.6       # Extra UI components and utilities
