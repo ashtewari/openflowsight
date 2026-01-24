@@ -1,12 +1,12 @@
 # Openflow Sight
 
-A powerful Streamlit-based log analysis tool for searching, filtering, and analyzing Snowflake Openflow telemetry data. Quickly identify errors, trace issues across processors, and export findings for further investigation.
+A powerful Streamlit-based log analysis tool for searching, filtering, and analyzing Snowflake Openflow telemetry data. Quickly identify errors, warnings and other events, trace issues across processors, and export findings for further investigation.
 
 ---
 
-## 🚀 Features
+## Features
 
-### 🎯 Runtime Selection & Filtering
+### Runtime Selection & Filtering
 
 - **Multi-Runtime Support**: Select one or multiple runtimes to analyze simultaneously
 - **Internal Runtime Toggle**: Show or hide internal system runtimes (prefixed with `runtime-`)
@@ -18,7 +18,7 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
 
 ---
 
-### 🔍 Advanced Search Capabilities
+### Advanced Search Capabilities
 
 - **Multi-Term Search**: Enter comma-separated terms to search for multiple keywords at once
   - Example: `timeout, connection, failed` finds logs containing any of these terms
@@ -29,9 +29,11 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
 
 ---
 
-### 📈 Error Frequency Graph & Timeline
+### Log Frequency Graph & Timeline
 
-- **Interactive Timeline Histogram**: Visualize error distribution over time with Plotly
+- **Interactive Timeline Histogram**: Visualize log distribution over time with Plotly
+  - **Stacked bars** showing ERROR, WARN, and INFO logs by severity level
+  - Color-coded by log level (red for errors, orange for warnings, blue for info)
   - Hover for detailed counts at each time bucket
   - Zoom and pan to focus on specific time periods
 - **Configurable Time Buckets**: Aggregate data by:
@@ -42,7 +44,7 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
 
 ---
 
-### ⏱️ Flexible Time Window Selection
+### Flexible Time Window Selection
 
 - **Preset Time Windows**:
   - Last 1 hour
@@ -54,7 +56,7 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
 
 ---
 
-### 📋 Individual Logs View
+### Individual Logs View
 
 - **AG Grid Table**: Enterprise-grade data grid with Excel-like functionality
   - **Column Sorting**: Click column headers to sort ascending/descending
@@ -67,33 +69,34 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
   - Total log count
   - Error count
   - Warning count
+  - Info count
   - Unique processor count
 
 ---
 
-### 🔍 Grouped Patterns View
+### Grouped Patterns View
 
-- **Automatic Error Clustering**: Similar errors are automatically grouped using fuzzy matching
+- **Automatic Log Clustering**: Similar logs are automatically grouped using fuzzy matching
 - **Pattern Analysis**: Each group shows:
   - Total occurrences
   - First and last seen timestamps
   - Affected processors
-  - Sample error message
+  - Sample log message
 - **Drill-Down Capability**: Expand any group to view all individual occurrences
 - **Normalized Matching**: Dynamic values (timestamps, UUIDs, line numbers) are normalized for accurate grouping
 
 ---
 
-### 📥 Export to CSV
+### Export to CSV
 
 - **One-Click Export**: Download filtered results as a CSV file
 - **Smart Naming**: Exported files include runtime name and timestamp
-  - Example: `error_logs_runtime-prod_20260120_143022.csv`
+  - Example: `logs_runtime-prod_20260120_143022.csv`
 - **Full Data Export**: Exports all columns (Timestamp, Processor, Level, Message)
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Component | Technology |
 |-----------|------------|
@@ -107,7 +110,7 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 - Python 3.7+
 - Snowflake account with access to Openflow telemetry data
@@ -115,7 +118,7 @@ A powerful Streamlit-based log analysis tool for searching, filtering, and analy
 
 ---
 
-## 📊 Data Requirements
+## Data Requirements
 
 The application queries telemetry data from:
 
@@ -127,32 +130,32 @@ Update the `EVENTS_TABLE` constant in `OpenflowSight.py` if your table path diff
 
 ---
 
-## 🎯 Usage Workflow
+## Usage Workflow
 
 ### Quick Investigation
 
 1. **Select Runtime(s)** in the sidebar
 2. **Choose Log Level(s)** (ERROR, WARN, INFO)
 3. **Set Time Window** (preset or custom)
-4. **Review Timeline** to identify error spikes
+4. **Review Timeline** to identify activity spikes
 5. **Drill into Details** using Individual Logs or Grouped Patterns tabs
 
 ### Deep Dive Analysis
 
-1. **Use Multi-Term Search** to find related errors (e.g., `timeout, connection`)
+1. **Use Multi-Term Search** to find related logs (e.g., `timeout, connection`)
 2. **Filter by Processor** to isolate specific components
 3. **Switch to Grouped Patterns** to identify recurring issues
 4. **Export to CSV** for offline analysis or sharing
 
 ### Pattern Recognition
 
-1. **Open Grouped Patterns tab** to see clustered errors
+1. **Open Grouped Patterns tab** to see clustered logs
 2. **Review occurrence counts** to prioritize high-frequency issues
 3. **Check affected processors** to understand scope
 4. **Expand groups** to trace individual occurrences
 ---
 
-## 🎨 Customization
+## Customization
 
 ### Theme Customization
 
@@ -175,7 +178,7 @@ Modify SQL queries to match your telemetry schema or add custom filters.
 
 ---
 
-## 📈 Performance Tips
+## Performance Tips
 
 - **Use Specific Time Windows**: Smaller windows = faster queries
 - **Filter by Processor**: Reduces data volume significantly
@@ -184,7 +187,7 @@ Modify SQL queries to match your telemetry schema or add custom filters.
 
 ---
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
@@ -195,7 +198,7 @@ Modify SQL queries to match your telemetry schema or add custom filters.
 
 ---
 
-## 📦 Dependencies
+## Dependencies
 
 ```
 streamlit
@@ -209,4 +212,4 @@ rapidfuzz
 
 ---
 
-**Built with ❤️ using Streamlit and Snowflake**
+**Built with Streamlit for Snowflake**
